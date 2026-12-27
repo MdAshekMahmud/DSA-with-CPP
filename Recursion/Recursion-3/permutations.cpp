@@ -28,7 +28,7 @@ class Solution {
 
 int main() {
     Solution sol;
-    vector<int> nums = {1, 2, 3};
+    vector<int> nums = {1, 1, 2};
 
     vector<vector<int>> ans = sol.permute(nums);
 
