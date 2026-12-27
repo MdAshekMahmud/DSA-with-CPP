@@ -18,20 +18,18 @@ class Solution {
         if (head->next == nullptr) {
             return nullptr;
         }
+
         ListNode *slow = head;
-        ListNode *fast = head;
+        ListNode *fast = slow->next->next;
 
         while (fast && fast->next) {
             slow = slow->next;
             fast = fast->next->next;
         }
 
-        ListNode *temp = head;
-        while (temp->next != slow) {
-            temp = temp->next;
-        }
-        temp->next = temp->next->next;
-        delete slow;
+        ListNode *toDel = slow->next;
+        slow->next = slow->next->next;
+        delete toDel;
 
         return head;
     }
