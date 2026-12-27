@@ -15,18 +15,14 @@ class ListNode {
 class Solution {
   public:
     ListNode *middleNode(ListNode *head) {
-        int nodes = 0;
-        ListNode *temp = head;
-        while (temp) {
-            nodes++;
-            temp = temp->next;
-        }
+        ListNode *slow = head;
+        ListNode *fast = head;
 
-        temp = head;
-        for (int i = 0; i < nodes / 2; i++) {
-            temp = temp->next;
+        while (fast && fast->next) {
+            slow = slow->next;
+            fast = fast->next->next;
         }
-        return temp;
+        return slow;
     }
 };
 
